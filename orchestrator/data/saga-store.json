@@ -1,0 +1,616 @@
+{
+  "sagas": {
+    "ord-happy-001": {
+      "idempotencyKey": "idem-happy-001",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T10:41:45.452Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:45.467Z",
+          "durationMs": 15
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T10:41:45.467Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:45.471Z",
+          "durationMs": 4
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T10:41:45.471Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:45.475Z",
+          "durationMs": 4
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T10:41:45.475Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:45.478Z",
+          "durationMs": 3
+        }
+      ],
+      "updatedAt": "2026-03-13T10:41:45.481Z"
+    },
+    "ord-pay-fail-001": {
+      "idempotencyKey": "idem-pay-fail-001-1773398505678",
+      "state": "failed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T10:41:45.685Z",
+          "finishedAt": "2026-03-13T10:41:45.689Z",
+          "durationMs": 4,
+          "status": "failure",
+          "error": "failure"
+        }
+      ],
+      "updatedAt": "2026-03-13T10:41:45.692Z"
+    },
+    "ord-inv-fail-001": {
+      "idempotencyKey": "idem-inv-fail-001-1773403987577",
+      "state": "compensated",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T12:13:07.586Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:07.590Z",
+          "durationMs": 4
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T12:13:07.590Z",
+          "finishedAt": "2026-03-13T12:13:07.593Z",
+          "durationMs": 3,
+          "status": "failure",
+          "error": "failure"
+        },
+        {
+          "step": "compensate_payment",
+          "startedAt": "2026-03-13T12:13:07.593Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:07.596Z",
+          "durationMs": 3
+        }
+      ],
+      "updatedAt": "2026-03-13T12:13:07.597Z"
+    },
+    "ord-ship-timeout-001": {
+      "idempotencyKey": "idem-ship-timeout-001-1773403987793",
+      "state": "compensated",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T12:13:07.804Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:07.808Z",
+          "durationMs": 4
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T12:13:07.808Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:07.811Z",
+          "durationMs": 3
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T12:13:07.811Z",
+          "finishedAt": "2026-03-13T12:13:10.314Z",
+          "durationMs": 2503,
+          "status": "timeout",
+          "error": "timeout"
+        },
+        {
+          "step": "compensate_inventory",
+          "startedAt": "2026-03-13T12:13:10.314Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:10.318Z",
+          "durationMs": 4
+        },
+        {
+          "step": "compensate_payment",
+          "startedAt": "2026-03-13T12:13:10.318Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:10.320Z",
+          "durationMs": 2
+        }
+      ],
+      "updatedAt": "2026-03-13T12:13:10.325Z"
+    },
+    "ord-replay-001": {
+      "idempotencyKey": "idem-replay-001-1773403990740",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T12:13:10.753Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:10.756Z",
+          "durationMs": 3
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T12:13:10.756Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:10.758Z",
+          "durationMs": 2
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T12:13:10.758Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:10.761Z",
+          "durationMs": 3
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T12:13:10.761Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:10.763Z",
+          "durationMs": 2
+        }
+      ],
+      "updatedAt": "2026-03-13T12:13:10.766Z"
+    },
+    "ord-mismatch-001": {
+      "idempotencyKey": "idem-mismatch-001-1773403990956",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T12:13:10.971Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:10.974Z",
+          "durationMs": 3
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T12:13:10.974Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:10.976Z",
+          "durationMs": 2
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T12:13:10.976Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:10.979Z",
+          "durationMs": 3
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T12:13:10.979Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:10.981Z",
+          "durationMs": 2
+        }
+      ],
+      "updatedAt": "2026-03-13T12:13:10.984Z"
+    },
+    "ord-trace-1773398509498": {
+      "idempotencyKey": "idem-trace-1773398509498",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T10:41:49.504Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.506Z",
+          "durationMs": 2
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T10:41:49.506Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.508Z",
+          "durationMs": 2
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T10:41:49.508Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.511Z",
+          "durationMs": 3
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T10:41:49.511Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.513Z",
+          "durationMs": 2
+        }
+      ],
+      "updatedAt": "2026-03-13T10:41:49.516Z"
+    },
+    "ord-stress-0-1773398509704": {
+      "idempotencyKey": "idem-stress-0-1773398509704",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T10:41:49.712Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.714Z",
+          "durationMs": 2
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T10:41:49.714Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.716Z",
+          "durationMs": 2
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T10:41:49.716Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.719Z",
+          "durationMs": 3
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T10:41:49.719Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.722Z",
+          "durationMs": 3
+        }
+      ],
+      "updatedAt": "2026-03-13T10:41:49.725Z"
+    },
+    "ord-stress-1-1773398509728": {
+      "idempotencyKey": "idem-stress-1-1773398509728",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T10:41:49.734Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.737Z",
+          "durationMs": 3
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T10:41:49.737Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.739Z",
+          "durationMs": 2
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T10:41:49.739Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.742Z",
+          "durationMs": 3
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T10:41:49.742Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.745Z",
+          "durationMs": 3
+        }
+      ],
+      "updatedAt": "2026-03-13T10:41:49.749Z"
+    },
+    "ord-stress-2-1773398509752": {
+      "idempotencyKey": "idem-stress-2-1773398509752",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T10:41:49.760Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.763Z",
+          "durationMs": 3
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T10:41:49.764Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.768Z",
+          "durationMs": 4
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T10:41:49.768Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.772Z",
+          "durationMs": 4
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T10:41:49.772Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.776Z",
+          "durationMs": 4
+        }
+      ],
+      "updatedAt": "2026-03-13T10:41:49.782Z"
+    },
+    "ord-stress-3-1773398509785": {
+      "idempotencyKey": "idem-stress-3-1773398509785",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T10:41:49.792Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.796Z",
+          "durationMs": 4
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T10:41:49.796Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.798Z",
+          "durationMs": 2
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T10:41:49.798Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.801Z",
+          "durationMs": 3
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T10:41:49.801Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.804Z",
+          "durationMs": 3
+        }
+      ],
+      "updatedAt": "2026-03-13T10:41:49.807Z"
+    },
+    "ord-stress-4-1773398509809": {
+      "idempotencyKey": "idem-stress-4-1773398509809",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T10:41:49.815Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.818Z",
+          "durationMs": 3
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T10:41:49.818Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.821Z",
+          "durationMs": 3
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T10:41:49.821Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.825Z",
+          "durationMs": 4
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T10:41:49.825Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T10:41:49.827Z",
+          "durationMs": 2
+        }
+      ],
+      "updatedAt": "2026-03-13T10:41:49.831Z"
+    },
+    "ord-trace-1773403991176": {
+      "idempotencyKey": "idem-trace-1773403991176",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T12:13:11.189Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.192Z",
+          "durationMs": 3
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T12:13:11.192Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.194Z",
+          "durationMs": 2
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T12:13:11.194Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.196Z",
+          "durationMs": 2
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T12:13:11.196Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.198Z",
+          "durationMs": 2
+        }
+      ],
+      "updatedAt": "2026-03-13T12:13:11.201Z"
+    },
+    "ord-stress-0-1773403991393": {
+      "idempotencyKey": "idem-stress-0-1773403991393",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T12:13:11.406Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.409Z",
+          "durationMs": 3
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T12:13:11.409Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.411Z",
+          "durationMs": 2
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T12:13:11.411Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.413Z",
+          "durationMs": 2
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T12:13:11.413Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.415Z",
+          "durationMs": 2
+        }
+      ],
+      "updatedAt": "2026-03-13T12:13:11.418Z"
+    },
+    "ord-stress-1-1773403991420": {
+      "idempotencyKey": "idem-stress-1-1773403991420",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T12:13:11.426Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.428Z",
+          "durationMs": 2
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T12:13:11.428Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.430Z",
+          "durationMs": 2
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T12:13:11.430Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.433Z",
+          "durationMs": 3
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T12:13:11.433Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.435Z",
+          "durationMs": 2
+        }
+      ],
+      "updatedAt": "2026-03-13T12:13:11.437Z"
+    },
+    "ord-stress-2-1773403991440": {
+      "idempotencyKey": "idem-stress-2-1773403991440",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T12:13:11.446Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.448Z",
+          "durationMs": 2
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T12:13:11.448Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.450Z",
+          "durationMs": 2
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T12:13:11.450Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.453Z",
+          "durationMs": 3
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T12:13:11.453Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.455Z",
+          "durationMs": 2
+        }
+      ],
+      "updatedAt": "2026-03-13T12:13:11.458Z"
+    },
+    "ord-stress-3-1773403991460": {
+      "idempotencyKey": "idem-stress-3-1773403991460",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T12:13:11.465Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.468Z",
+          "durationMs": 3
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T12:13:11.468Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.470Z",
+          "durationMs": 2
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T12:13:11.470Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.472Z",
+          "durationMs": 2
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T12:13:11.472Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.475Z",
+          "durationMs": 3
+        }
+      ],
+      "updatedAt": "2026-03-13T12:13:11.478Z"
+    },
+    "ord-stress-4-1773403991480": {
+      "idempotencyKey": "idem-stress-4-1773403991480",
+      "state": "completed",
+      "steps": [
+        {
+          "step": "payment",
+          "startedAt": "2026-03-13T12:13:11.485Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.488Z",
+          "durationMs": 3
+        },
+        {
+          "step": "inventory",
+          "startedAt": "2026-03-13T12:13:11.488Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.489Z",
+          "durationMs": 1
+        },
+        {
+          "step": "shipping",
+          "startedAt": "2026-03-13T12:13:11.490Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.491Z",
+          "durationMs": 1
+        },
+        {
+          "step": "notification",
+          "startedAt": "2026-03-13T12:13:11.491Z",
+          "status": "success",
+          "finishedAt": "2026-03-13T12:13:11.493Z",
+          "durationMs": 2
+        }
+      ],
+      "updatedAt": "2026-03-13T12:13:11.497Z"
+    }
+  }
+}
